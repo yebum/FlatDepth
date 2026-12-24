@@ -694,7 +694,7 @@ vec3 shade(Hit h, vec3 rd){
         }
         if(corr){ alb = vec3(0.90, 0.86, 0.84); gloss = 0.35; }
     } else if(id == 1 || id == 2 || id == 4){
-        alb = vec3(0.79, 0.77, 0.85) * mix(1.02, 0.95, p.y / HC) * (0.975 + 0.04 * vn(vec2(p.y * 3., (p.z + p.x) * 3.)) + 0.02 * vn(vec2(p.y, p.z + p.x) * 45.));
+        alb = vec3(0.14, 0.44, 0.47) * mix(1.02, 0.95, p.y / HC) * (0.975 + 0.04 * vn(vec2(p.y * 3., (p.z + p.x) * 3.)) + 0.02 * vn(vec2(p.y, p.z + p.x) * 45.));
         if(p.y < 0.09){ alb = vec3(0.95, 0.94, 0.97) * (0.92 + 0.08 * smoothstep(0.075, 0.09, p.y) + 0.0); gloss = 0.3; }
         if(corr && id != 4) alb = vec3(0.93, 0.93, 0.97);
         else if(id == 1 && n.x > 0.5){
