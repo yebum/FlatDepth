@@ -1,0 +1,21 @@
+# TouchDesigner가 저장할 때 남기는 백업 (최신은 항상 번호 없는 파일)
+Backup/
+*.*.toe
+
+# 용량이 큰 영상
+*.mp4
+*.mov
+
+# 작업 중 스틸
+captures/_dev/
+captures/_raw/
+
+# tools/film_v17 이 만드는 중간 파일
+_chk/
+fdtex/
+
+__pycache__/
+*.pyc
+Thumbs.db
+desktop.ini
+.DS_Store

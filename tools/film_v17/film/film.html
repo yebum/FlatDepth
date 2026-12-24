@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>Flat Depth film</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}#gl{position:absolute;visibility:hidden}</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head><body><script type="module">
+// ?v=1 원테이크 / ?v=2 컷 편집. ?t=초 한 장 미리보기, ?frames=a,b,c 여러 장, ?record 녹화 (rec.py)
+const post = (p, b) => fetch(p, {method: 'POST', body: b}).catch(() => {});
+window.addEventListener('unhandledrejection', e => post('/log', 'REJECT ' + (e.reason?.stack || e.reason)));
+try { await import('./film.js'); } catch (e) { await post('/log', 'ERROR ' + (e.stack || e)); await post('/done', ''); }
+</script></body></html>
